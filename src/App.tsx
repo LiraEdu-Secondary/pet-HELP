@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import PetsLost from "./pages/PetsLost";
 import PetsFound from "./pages/PetsFound";
 import { HowItWork } from "./pages/HowItWork";
+import RegisterPetPage from "./pages/RegisterPetPage";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route path="lost" element={<PetsLost />} />
           <Route path="found" element={<PetsFound />} />
           <Route path="how-it-work" element={<HowItWork />} />
+          <Route path="register" element={<RegisterPetPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
