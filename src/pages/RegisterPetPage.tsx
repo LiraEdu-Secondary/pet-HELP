@@ -20,6 +20,20 @@ const initialPetReport: PetReportFormValues = {
 export default function RegisterPetPage() {
   const [formData, setFormData] =
     useState<PetReportFormValues>(initialPetReport);
+
+  const sizeOptions = [
+    { value: "small", label: "Pequeno" },
+    { value: "medium", label: "Médio" },
+    { value: "large", label: "Grande" },
+  ] as const;
+
+  const sexOptions = [
+    { value: "male", label: "Macho" },
+    { value: "female", label: "Fêmea" },
+    { value: "unknown", label: "Não sei" },
+  ] as const;
+
+
   return (
     <>
       {/*Faixa superior*/}
@@ -132,6 +146,7 @@ export default function RegisterPetPage() {
                     className="mt-1 h-10 w-full  rounded-lg border border-gray-200 px-3 text-sm"
                   />
                 </div>
+
                 <div>
                   <label htmlFor="species" className="text-sm">
                     Tipo de animal
@@ -154,6 +169,102 @@ export default function RegisterPetPage() {
                     <option value="other">Outro</option>
                   </select>
                 </div>
+
+                <div>
+                  <label htmlFor="breed" className="text-sm">
+                    Raça
+                  </label>
+                  <input
+                    id="breed"
+                    value={formData.breed}
+                    onChange={(event) =>
+                      setFormData((current) => ({
+                        ...current,
+                        breed: event.target.value,
+                      }))
+                    }
+                    placeholder="Ex.: Golden Retriever"
+                    required
+                    className="mt-1 h-10 w-full  rounded-lg border border-gray-200 px-3 text-sm"
+                  />
+                </div>
+
+
+                <div>
+                  <label htmlFor="color" className="text-sm">
+                    Cor predominante
+                  </label>
+                  <input
+                    id="color"
+                    value={formData.color}
+                    onChange={(event) =>
+                      setFormData((current) => ({
+                        ...current,
+                        color: event.target.value,
+                      }))
+                    }
+                    placeholder="Ex.: Dourado"
+                    required
+                    className="mt-1 h-10 w-full  rounded-lg border border-gray-200 px-3 text-sm"
+                  />
+                </div>
+
+                <fieldset className="mx-4">
+                  <legend className="mb-2 text-sm">Porte</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {sizeOptions.map((option) => (
+                      <label key={option.value} className="cursor-pointer">
+                        <input
+                          className="peer sr-only"
+                          type="radio"
+                          name="size"
+                          checked={formData.size === option.value}
+                          onChange={() =>
+                            setFormData((current) => ({
+                              ...current,
+                              size: option.value
+                            }))
+                          }
+
+                        />
+                        <span className="inline-flex h-8 items-center rounded-full border border-gray-200 px-3 text-xs text-[#374151] peer-checked:border-orange-500 peer-checked:bg-orange-500 peer-checked:text-white">
+                          {option.label}
+                        </span>
+                      </label>
+                    ))
+
+                    }
+                  </div>
+
+                  <legend className=" mt-3 mb-2 text-sm">Sexo</legend>
+
+                  <div className="flex flex-wrap gap-2">
+                    {sizeOptions.map((option) => (
+                      <label key={option.value} className="cursor-pointer">
+                        <input
+                          className="peer sr-only"
+                          type="radio"
+                          name="size"
+                          checked={formData.size === option.value}
+                          onChange={() =>
+                            setFormData((current) => ({
+                              ...current,
+                              size: option.value
+                            }))
+                          }
+
+                        />
+                        <span className="inline-flex h-8 items-center rounded-full border border-gray-200 px-3 text-xs text-[#374151] peer-checked:border-orange-500 peer-checked:bg-orange-500 peer-checked:text-white">
+                          {option.label}
+                        </span>
+                      </label>
+                    ))
+
+                    }
+                  </div>
+                </fieldset>
+
+
               </div>
             </form>
           </Card>
