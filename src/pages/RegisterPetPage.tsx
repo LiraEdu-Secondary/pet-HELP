@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { PetReportFormValues } from "../types/petReports";
 import { Card } from "../components/ui/card";
+import { ChipGroup } from "../components/register/ChipGroup";
 
 const initialPetReport: PetReportFormValues = {
   reportType: "lost",
@@ -21,6 +22,16 @@ export default function RegisterPetPage() {
   const [formData, setFormData] =
     useState<PetReportFormValues>(initialPetReport);
 
+  function updateField<K extends keyof PetReportFormValues>(
+    field: K,
+    value: PetReportFormValues[K],
+  ) {
+    setFormData((current) => ({
+      ...current,
+      [field]: value,
+    }));
+  }
+
   const sizeOptions = [
     { value: "small", label: "Pequeno" },
     { value: "medium", label: "Médio" },
@@ -32,7 +43,6 @@ export default function RegisterPetPage() {
     { value: "female", label: "Fêmea" },
     { value: "unknown", label: "Não sei" },
   ] as const;
-
 
   return (
     <>
@@ -90,12 +100,7 @@ export default function RegisterPetPage() {
                       type="radio"
                       name="reportType"
                       checked={formData.reportType === "lost"}
-                      onChange={() =>
-                        setFormData((current) => ({
-                          ...current,
-                          reportType: "lost",
-                        }))
-                      }
+                      onChange={() => updateField("reportType", "lost")}
                     />
                     <span className="flex justify-center rounded-md px-3 py-2 text-sm text-gray-600 peer-checked:bg-white peer-checked:text-orange-700 peer-checked:shadow-sm">
                       Perdi meu pet
@@ -108,12 +113,7 @@ export default function RegisterPetPage() {
                       type="radio"
                       name="reportType"
                       checked={formData.reportType === "found"}
-                      onChange={() =>
-                        setFormData((current) => ({
-                          ...current,
-                          reportType: "found",
-                        }))
-                      }
+                      onChange={() => updateField("reportType", "found")}
                     />
                     <span className="flex justify-center rounded-md px-3 py-2 text-sm text-gray-600 peer-checked:bg-white peer-checked:text-orange-700 peer-checked:shadow-sm">
                       Encontrei meu pet
@@ -122,8 +122,7 @@ export default function RegisterPetPage() {
                 </div>
               </fieldset>
 
-
-              <h2 className="text-lg font-semibold text-[#1F2937] mx-4">
+              <h2 className="text-lg font-bold text-[#1F2937] mx-4">
                 Dados do pet
               </h2>
 
@@ -136,10 +135,7 @@ export default function RegisterPetPage() {
                     id="pet-name"
                     value={formData.name}
                     onChange={(event) =>
-                      setFormData((current) => ({
-                        ...current,
-                        name: event.target.value,
-                      }))
+                      updateField("name", event.target.value)
                     }
                     placeholder="Ex.: Thor"
                     required
@@ -155,13 +151,13 @@ export default function RegisterPetPage() {
                     id="species"
                     value={formData.species}
                     onChange={(event) =>
-                      setFormData((current) => ({
-                        ...current,
-                        species: event.target.value as PetReportFormValues["species"],
-                      }))
+                      updateField(
+                        "species",
+                        event.target.value as PetReportFormValues["species"],
+                      )
                     }
                     required
-                    className="mt-1 h-10 w-full  rounded-lg border border-gray-200 px-3 text-sm"
+                    className="mt-1 h-10 w-full rounded-lg border border-gray-200 px-3 text-sm"
                   >
                     <option value="">Selecione</option>
                     <option value="dog">Cachorro</option>
@@ -178,17 +174,13 @@ export default function RegisterPetPage() {
                     id="breed"
                     value={formData.breed}
                     onChange={(event) =>
-                      setFormData((current) => ({
-                        ...current,
-                        breed: event.target.value,
-                      }))
+                      updateField("breed", event.target.value)
                     }
                     placeholder="Ex.: Golden Retriever"
                     required
                     className="mt-1 h-10 w-full  rounded-lg border border-gray-200 px-3 text-sm"
                   />
                 </div>
-
 
                 <div>
                   <label htmlFor="color" className="text-sm">
@@ -198,10 +190,7 @@ export default function RegisterPetPage() {
                     id="color"
                     value={formData.color}
                     onChange={(event) =>
-                      setFormData((current) => ({
-                        ...current,
-                        color: event.target.value,
-                      }))
+                      updateField("color", event.target.value)
                     }
                     placeholder="Ex.: Dourado"
                     required
@@ -209,62 +198,42 @@ export default function RegisterPetPage() {
                   />
                 </div>
 
-                <fieldset className="mx-4">
-                  <legend className="mb-2 text-sm">Porte</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {sizeOptions.map((option) => (
-                      <label key={option.value} className="cursor-pointer">
-                        <input
-                          className="peer sr-only"
-                          type="radio"
-                          name="size"
-                          checked={formData.size === option.value}
-                          onChange={() =>
-                            setFormData((current) => ({
-                              ...current,
-                              size: option.value
-                            }))
-                          }
+                {/*chips porte e sexo*/}
+                <div className="flex flex-col gap-3">
+                  <ChipGroup
+                    legend="Porte"
+                    name="size"
+                    options={sizeOptions}
+                    value={formData.size}
+                    onChange={(value) => updateField("size", value)}
+                  />
 
-                        />
-                        <span className="inline-flex h-8 items-center rounded-full border border-gray-200 px-3 text-xs text-[#374151] peer-checked:border-orange-500 peer-checked:bg-orange-500 peer-checked:text-white">
-                          {option.label}
-                        </span>
-                      </label>
-                    ))
-
-                    }
-                  </div>
-
-                  <legend className=" mt-3 mb-2 text-sm">Sexo</legend>
-
-                  <div className="flex flex-wrap gap-2">
-                    {sizeOptions.map((option) => (
-                      <label key={option.value} className="cursor-pointer">
-                        <input
-                          className="peer sr-only"
-                          type="radio"
-                          name="size"
-                          checked={formData.size === option.value}
-                          onChange={() =>
-                            setFormData((current) => ({
-                              ...current,
-                              size: option.value
-                            }))
-                          }
-
-                        />
-                        <span className="inline-flex h-8 items-center rounded-full border border-gray-200 px-3 text-xs text-[#374151] peer-checked:border-orange-500 peer-checked:bg-orange-500 peer-checked:text-white">
-                          {option.label}
-                        </span>
-                      </label>
-                    ))
-
-                    }
-                  </div>
-                </fieldset>
-
-
+                  <ChipGroup
+                    legend="Sexo"
+                    name="sex"
+                    options={sexOptions}
+                    value={formData.sex}
+                    onChange={(value) => updateField("sex", value)}
+                  />
+                </div>
+              </div>
+              <div className="px-4">
+                <label
+                  htmlFor="description"
+                  className="text-sm font-medium text-[#374151]"
+                >
+                  Descrição <span className="text-gray-400">(opcional)</span>
+                </label>
+                <textarea
+                  id="description"
+                  value={formData.description}
+                  onChange={(event) =>
+                    updateField("description", event.target.value)
+                  }
+                  placeholder="Conte detalhes importantes: coleira, comportamento, marcas…"
+                  maxLength={500}
+                  className="mt-2 h-23.5 w-full resize-none rounded-[10px]  border border-[#D1D5DB] px-4 py-3.5 text-[15px]"
+                />
               </div>
             </form>
           </Card>
