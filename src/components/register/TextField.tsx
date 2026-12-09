@@ -1,0 +1,34 @@
+type TextFieldProps = {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  required?: boolean;
+};
+
+export default function TextField({
+  id,
+  label,
+  value,
+  onChange,
+  placeholder,
+  required = false,
+}: TextFieldProps) {
+  return (
+    <div>
+      <label htmlFor={id} className="text-sm">
+        {label}
+      </label>
+
+      <input
+        id={id}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
+        required={required}
+        className="mt-1 h-10 w-full rounded-lg border border-gray-200 px-3 text-sm"
+      />
+    </div>
+  );
+}
