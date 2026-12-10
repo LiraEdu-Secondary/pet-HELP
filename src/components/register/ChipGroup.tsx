@@ -11,7 +11,7 @@ type ChipGroupsProps<T extends string> = {
   onChange: (value: T) => void;
 };
 
-export function ChipGroup<T extends string>({
+export default function ChipGroup<T extends string>({
   legend,
   name,
   options,

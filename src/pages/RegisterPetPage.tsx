@@ -1,7 +1,8 @@
 import { useState } from "react";
 import type { PetReportFormValues } from "../types/petReports";
 import { Card } from "../components/ui/card";
-import { ChipGroup } from "../components/register/ChipGroup";
+import TextField from "../components/register/TextField";
+import ChipGroup from "../components/register/ChipGroup";
 
 const initialPetReport: PetReportFormValues = {
   reportType: "lost",
@@ -127,21 +128,14 @@ export default function RegisterPetPage() {
               </h2>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 px-4">
-                <div>
-                  <label htmlFor="pet-name" className="text-sm">
-                    Nome do pet
-                  </label>
-                  <input
-                    id="pet-name"
-                    value={formData.name}
-                    onChange={(event) =>
-                      updateField("name", event.target.value)
-                    }
-                    placeholder="Ex.: Thor"
-                    required
-                    className="mt-1 h-10 w-full  rounded-lg border border-gray-200 px-3 text-sm"
-                  />
-                </div>
+                <TextField
+                  id="pet-name"
+                  label="Nome do pet"
+                  value={formData.name}
+                  onChange={(value) => updateField("name", value)}
+                  placeholder="Ex.: Thor"
+                  required
+                />
 
                 <div>
                   <label htmlFor="species" className="text-sm">
@@ -166,37 +160,23 @@ export default function RegisterPetPage() {
                   </select>
                 </div>
 
-                <div>
-                  <label htmlFor="breed" className="text-sm">
-                    Raça
-                  </label>
-                  <input
-                    id="breed"
-                    value={formData.breed}
-                    onChange={(event) =>
-                      updateField("breed", event.target.value)
-                    }
-                    placeholder="Ex.: Golden Retriever"
-                    required
-                    className="mt-1 h-10 w-full  rounded-lg border border-gray-200 px-3 text-sm"
-                  />
-                </div>
+                <TextField 
+                  id="breed"
+                  label="Raça"
+                  value={formData.breed}
+                  onChange={(value) => updateField("breed", value)}
+                  placeholder="Ex.: Golden Retriever"
+                  required
+                />
 
-                <div>
-                  <label htmlFor="color" className="text-sm">
-                    Cor predominante
-                  </label>
-                  <input
-                    id="color"
-                    value={formData.color}
-                    onChange={(event) =>
-                      updateField("color", event.target.value)
-                    }
-                    placeholder="Ex.: Dourado"
-                    required
-                    className="mt-1 h-10 w-full  rounded-lg border border-gray-200 px-3 text-sm"
-                  />
-                </div>
+                <TextField 
+                  id="color"
+                  label="Cor predominante"
+                  value={formData.color}
+                  onChange={(value) => updateField("color", value)}
+                  placeholder="Ex.: Caramelo"
+                  required
+                />
 
                 {/*chips porte e sexo*/}
                 <div className="flex flex-col gap-3">
