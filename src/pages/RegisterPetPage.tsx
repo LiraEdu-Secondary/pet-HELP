@@ -3,6 +3,7 @@ import type { PetReportFormValues } from "../types/petReports";
 import { Card } from "../components/ui/card";
 import TextField from "../components/register/TextField";
 import ChipGroup from "../components/register/ChipGroup";
+import SelectField from "../components/register/SelectField";
 
 const initialPetReport: PetReportFormValues = {
   reportType: "lost",
@@ -43,6 +44,12 @@ export default function RegisterPetPage() {
     { value: "male", label: "Macho" },
     { value: "female", label: "Fêmea" },
     { value: "unknown", label: "Não sei" },
+  ] as const;
+
+  const speciesOptions = [
+    { value: "dog", label: "Cachorro" },
+    { value: "cat", label: "Gato" },
+    { value: "other", label: "Outro" },
   ] as const;
 
   return (
@@ -137,28 +144,14 @@ export default function RegisterPetPage() {
                   required
                 />
 
-                <div>
-                  <label htmlFor="species" className="text-sm">
-                    Tipo de animal
-                  </label>
-                  <select
-                    id="species"
-                    value={formData.species}
-                    onChange={(event) =>
-                      updateField(
-                        "species",
-                        event.target.value as PetReportFormValues["species"],
-                      )
-                    }
-                    required
-                    className="mt-1 h-10 w-full rounded-lg border border-gray-200 px-3 text-sm"
-                  >
-                    <option value="">Selecione</option>
-                    <option value="dog">Cachorro</option>
-                    <option value="cat">Gato</option>
-                    <option value="other">Outro</option>
-                  </select>
-                </div>
+              <SelectField 
+                id="species"
+                label="Tipo de animal"
+                value={formData.species}
+                options={speciesOptions}
+                onChange={(value) => updateField("species", value)}
+                required
+              />
 
                 <TextField 
                   id="breed"
