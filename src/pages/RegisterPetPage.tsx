@@ -4,6 +4,7 @@ import { Card } from "../components/ui/card";
 import TextField from "../components/register/TextField";
 import ChipGroup from "../components/register/ChipGroup";
 import SelectField from "../components/register/SelectField";
+import TextAreaField from "../components/register/TextAreaField";
 
 const initialPetReport: PetReportFormValues = {
   reportType: "lost",
@@ -144,16 +145,16 @@ export default function RegisterPetPage() {
                   required
                 />
 
-              <SelectField 
-                id="species"
-                label="Tipo de animal"
-                value={formData.species}
-                options={speciesOptions}
-                onChange={(value) => updateField("species", value)}
-                required
-              />
+                <SelectField
+                  id="species"
+                  label="Tipo de animal"
+                  value={formData.species}
+                  options={speciesOptions}
+                  onChange={(value) => updateField("species", value)}
+                  required
+                />
 
-                <TextField 
+                <TextField
                   id="breed"
                   label="Raça"
                   value={formData.breed}
@@ -162,7 +163,7 @@ export default function RegisterPetPage() {
                   required
                 />
 
-                <TextField 
+                <TextField
                   id="color"
                   label="Cor predominante"
                   value={formData.color}
@@ -190,22 +191,16 @@ export default function RegisterPetPage() {
                   />
                 </div>
               </div>
+
               <div className="px-4">
-                <label
-                  htmlFor="description"
-                  className="text-sm font-medium text-[#374151]"
-                >
-                  Descrição <span className="text-gray-400">(opcional)</span>
-                </label>
-                <textarea
+                <TextAreaField
                   id="description"
+                  label="Descrição"
                   value={formData.description}
-                  onChange={(event) =>
-                    updateField("description", event.target.value)
-                  }
+                  onChange={(value) => updateField("description", value)}
                   placeholder="Conte detalhes importantes: coleira, comportamento, marcas…"
                   maxLength={500}
-                  className="mt-2 h-23.5 w-full resize-none rounded-[10px]  border border-[#D1D5DB] px-4 py-3.5 text-[15px]"
+                  optional
                 />
               </div>
             </form>
