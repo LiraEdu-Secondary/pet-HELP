@@ -5,6 +5,7 @@ import TextField from "../components/register/TextField";
 import ChipGroup from "../components/register/ChipGroup";
 import SelectField from "../components/register/SelectField";
 import TextAreaField from "../components/register/TextAreaField";
+import Stepper from "../components/register/Stepper";
 
 const initialPetReport: PetReportFormValues = {
   reportType: "lost",
@@ -21,9 +22,15 @@ const initialPetReport: PetReportFormValues = {
   photos: [],
 };
 
+type Step = 1 | 2 | 3;
+
+const steps = ["Dados do pet", "Localização", "Contato"] as const;
+
 export default function RegisterPetPage() {
   const [formData, setFormData] =
     useState<PetReportFormValues>(initialPetReport);
+
+  const [currentStep] = useState<Step>(1);
 
   function updateField<K extends keyof PetReportFormValues>(
     field: K,
@@ -65,29 +72,7 @@ export default function RegisterPetPage() {
             minutos.
           </p>
 
-          <ol className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-            <li
-              aria-current="step"
-              className="flex items-center gap-2 font-medium"
-            >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-500 text-white">
-                1
-              </span>
-              Dados do pet
-            </li>
-            <li className="flex items-center gap-2 text-[#6B7280]">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E8CDBA]">
-                2
-              </span>
-              Localização
-            </li>
-            <li className="flex items-center gap-2 text-[#6B7280]">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E8CDBA]">
-                3
-              </span>
-              Contato
-            </li>
-          </ol>
+          <Stepper steps={steps} currentStep={currentStep} />
         </div>
       </section>
 
