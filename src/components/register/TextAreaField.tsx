@@ -1,14 +1,14 @@
 type TextAreaFieldProps = {
-  id: string
-  label: string
-  value: string
+  id: string;
+  label: string;
+  value: string;
   onChange: (value: string) => void;
-  placeholder?: string
-  required?: boolean
-  optional?: boolean
-  maxLength?: number
-  rows?: number
-}
+  placeholder?: string;
+  required?: boolean;
+  optional?: boolean;
+  maxLength?: number;
+  rows?: number;
+};
 
 export default function TextAreaField({
   id,
@@ -41,4 +41,3 @@ export default function TextAreaField({
     </div>
   );
 }
-
