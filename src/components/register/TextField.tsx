@@ -5,6 +5,7 @@ type TextFieldProps = {
   onChange: (value: string) => void;
   placeholder?: string;
   required?: boolean;
+  type?: "text" | "date" | "tel" | "email";
 };
 
 export default function TextField({
@@ -14,6 +15,7 @@ export default function TextField({
   onChange,
   placeholder,
   required = false,
+  type = "text",
 }: TextFieldProps) {
   return (
     <div>
@@ -28,6 +30,7 @@ export default function TextField({
         placeholder={placeholder}
         required={required}
         className="mt-1 h-10 w-full rounded-lg border border-gray-200 px-3 text-sm"
+        type={type}
       />
     </div>
   );
