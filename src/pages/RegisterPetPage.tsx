@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 import type { PetReportFormValues } from "../types/petReports";
 import { Card } from "../components/ui/card";
 import TextField from "../components/register/TextField";
@@ -6,6 +6,7 @@ import ChipGroup from "../components/register/ChipGroup";
 import SelectField from "../components/register/SelectField";
 import TextAreaField from "../components/register/TextAreaField";
 import Stepper from "../components/register/Stepper";
+import StepActions from "../components/register/StepActions";
 
 const initialPetReport: PetReportFormValues = {
   reportType: "lost",
@@ -30,7 +31,7 @@ export default function RegisterPetPage() {
   const [formData, setFormData] =
     useState<PetReportFormValues>(initialPetReport);
 
-  const [currentStep] = useState<Step>(1);
+  const [currentStep, setCurrentStep] = useState<Step>(1);
 
   function updateField<K extends keyof PetReportFormValues>(
     field: K,
@@ -40,6 +41,21 @@ export default function RegisterPetPage() {
       ...current,
       [field]: value,
     }));
+  }
+
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (currentStep < steps.length) {
+      setCurrentStep((step) => (step + 1) as Step);
+      return;
+    }
+
+    // Publicar alerta
+  }
+
+  function handleBack() {
+    setCurrentStep((step) => (step - 1) as Step);
   }
 
   const sizeOptions = [
@@ -80,112 +96,133 @@ export default function RegisterPetPage() {
       <section className="bg-white py-8">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-6 px-6 lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)] lg:px-0">
           <Card>
-            <form
-              className="flex flex-col gap-5"
-              onSubmit={(event) => event.preventDefault()}
-            >
-              <fieldset className="mx-auto w-full max-w-3xl">
-                <legend className="sr-only">Tipo de anúncio</legend>
+            <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+              {currentStep === 1 && (
+                <>
+                  <fieldset className="mx-auto w-full max-w-3xl">
+                    <legend className="sr-only">Tipo de anúncio</legend>
 
-                <div className="grid w-full grid-cols-2 rounded-xl bg-gray-100 p-1">
-                  <label className="cursor-pointer">
-                    <input
-                      className="peer sr-only"
-                      type="radio"
-                      name="reportType"
-                      checked={formData.reportType === "lost"}
-                      onChange={() => updateField("reportType", "lost")}
+                    <div className="grid w-full grid-cols-2 rounded-xl bg-gray-100 p-1">
+                      <label className="cursor-pointer">
+                        <input
+                          className="peer sr-only"
+                          type="radio"
+                          name="reportType"
+                          checked={formData.reportType === "lost"}
+                          onChange={() => updateField("reportType", "lost")}
+                        />
+                        <span className="flex justify-center rounded-md px-3 py-2 text-sm text-gray-600 peer-checked:bg-white peer-checked:text-orange-700 peer-checked:shadow-sm">
+                          Perdi meu pet
+                        </span>
+                      </label>
+
+                      <label className="cursor-pointer">
+                        <input
+                          className="peer sr-only"
+                          type="radio"
+                          name="reportType"
+                          checked={formData.reportType === "found"}
+                          onChange={() => updateField("reportType", "found")}
+                        />
+                        <span className="flex justify-center rounded-md px-3 py-2 text-sm text-gray-600 peer-checked:bg-white peer-checked:text-orange-700 peer-checked:shadow-sm">
+                          Encontrei meu pet
+                        </span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <h2 className="text-lg font-bold text-[#1F2937] mx-4">
+                    Dados do pet
+                  </h2>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 px-4">
+                    <TextField
+                      id="pet-name"
+                      label="Nome do pet"
+                      value={formData.name}
+                      onChange={(value) => updateField("name", value)}
+                      placeholder="Ex.: Thor"
+                      required
                     />
-                    <span className="flex justify-center rounded-md px-3 py-2 text-sm text-gray-600 peer-checked:bg-white peer-checked:text-orange-700 peer-checked:shadow-sm">
-                      Perdi meu pet
-                    </span>
-                  </label>
 
-                  <label className="cursor-pointer">
-                    <input
-                      className="peer sr-only"
-                      type="radio"
-                      name="reportType"
-                      checked={formData.reportType === "found"}
-                      onChange={() => updateField("reportType", "found")}
+                    <SelectField
+                      id="species"
+                      label="Tipo de animal"
+                      value={formData.species}
+                      options={speciesOptions}
+                      onChange={(value) => updateField("species", value)}
+                      required
                     />
-                    <span className="flex justify-center rounded-md px-3 py-2 text-sm text-gray-600 peer-checked:bg-white peer-checked:text-orange-700 peer-checked:shadow-sm">
-                      Encontrei meu pet
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
 
-              <h2 className="text-lg font-bold text-[#1F2937] mx-4">
-                Dados do pet
-              </h2>
+                    <TextField
+                      id="breed"
+                      label="Raça"
+                      value={formData.breed}
+                      onChange={(value) => updateField("breed", value)}
+                      placeholder="Ex.: Golden Retriever"
+                      required
+                    />
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 px-4">
-                <TextField
-                  id="pet-name"
-                  label="Nome do pet"
-                  value={formData.name}
-                  onChange={(value) => updateField("name", value)}
-                  placeholder="Ex.: Thor"
-                  required
-                />
+                    <TextField
+                      id="color"
+                      label="Cor predominante"
+                      value={formData.color}
+                      onChange={(value) => updateField("color", value)}
+                      placeholder="Ex.: Caramelo"
+                      required
+                    />
 
-                <SelectField
-                  id="species"
-                  label="Tipo de animal"
-                  value={formData.species}
-                  options={speciesOptions}
-                  onChange={(value) => updateField("species", value)}
-                  required
-                />
+                    {/*chips porte e sexo*/}
+                    <div className="flex flex-col gap-3">
+                      <ChipGroup
+                        legend="Porte"
+                        name="size"
+                        options={sizeOptions}
+                        value={formData.size}
+                        onChange={(value) => updateField("size", value)}
+                      />
 
-                <TextField
-                  id="breed"
-                  label="Raça"
-                  value={formData.breed}
-                  onChange={(value) => updateField("breed", value)}
-                  placeholder="Ex.: Golden Retriever"
-                  required
-                />
+                      <ChipGroup
+                        legend="Sexo"
+                        name="sex"
+                        options={sexOptions}
+                        value={formData.sex}
+                        onChange={(value) => updateField("sex", value)}
+                      />
+                    </div>
+                  </div>
 
-                <TextField
-                  id="color"
-                  label="Cor predominante"
-                  value={formData.color}
-                  onChange={(value) => updateField("color", value)}
-                  placeholder="Ex.: Caramelo"
-                  required
-                />
+                  <div className="px-4">
+                    <TextAreaField
+                      id="description"
+                      label="Descrição"
+                      value={formData.description}
+                      onChange={(value) => updateField("description", value)}
+                      placeholder="Conte detalhes importantes: coleira, comportamento, marcas…"
+                      maxLength={500}
+                      optional
+                    />
+                  </div>
+                </>
+              )}
 
-                {/*chips porte e sexo*/}
-                <div className="flex flex-col gap-3">
-                  <ChipGroup
-                    legend="Porte"
-                    name="size"
-                    options={sizeOptions}
-                    value={formData.size}
-                    onChange={(value) => updateField("size", value)}
-                  />
+              {currentStep === 2 && (
+                <h2 className="mx-4 text-lg font-bold text-[#1f2937]">
+                  Localização
+                </h2>
+              )}
 
-                  <ChipGroup
-                    legend="Sexo"
-                    name="sex"
-                    options={sexOptions}
-                    value={formData.sex}
-                    onChange={(value) => updateField("sex", value)}
-                  />
-                </div>
-              </div>
+              {currentStep === 3 && (
+                <h2 className="mx-4 text-lg font-bold text-[#1f2937]">
+                  Contato
+                </h2>
+              )}
 
               <div className="px-4">
-                <TextAreaField
-                  id="description"
-                  label="Descrição"
-                  value={formData.description}
-                  onChange={(value) => updateField("description", value)}
-                  placeholder="Conte detalhes importantes: coleira, comportamento, marcas…"
-                  maxLength={500}
-                  optional
+                <StepActions
+                  isFirstStep={currentStep === 1}
+                  isLastStep={currentStep === steps.length}
+                  onBack={handleBack}
                 />
               </div>
             </form>
