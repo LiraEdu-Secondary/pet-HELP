@@ -11,6 +11,7 @@ export type PetReportFormValues = {
   description: string;
   city: string;
   eventDate: string;
+  referencePoint: string;
   contact: string;
   photos: File[];
 };

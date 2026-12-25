@@ -19,6 +19,7 @@ const initialPetReport: PetReportFormValues = {
   description: "",
   city: "",
   eventDate: "",
+  referencePoint: "",
   contact: "",
   photos: [],
 };
@@ -207,9 +208,48 @@ export default function RegisterPetPage() {
               )}
 
               {currentStep === 2 && (
-                <h2 className="mx-4 text-lg font-bold text-[#1f2937]">
-                  Localização
-                </h2>
+                <>
+                  <h2 className="mx-4 text-lg font-bold text-[#1f2937]">
+                    Localização
+                  </h2>
+
+                  <div className="grid grid-cols-1 gap-4 px-4 sm:grid-cols-2">
+                    <TextField
+                      id="city"
+                      label="Bairro e cidade"
+                      value={formData.city}
+                      onChange={(value) => updateField("city", value)}
+                      placeholder="Ex.: Adrianópolis, Manaus"
+                      required
+                    />
+
+                    <TextField
+                      id="event-date"
+                      label={
+                        formData.reportType === "lost"
+                          ? "Data do desaparecimento"
+                          : "Data em que foi encontrado"
+                      }
+                      type="date"
+                      value={formData.eventDate}
+                      onChange={(value) => updateField("eventDate", value)}
+                      required
+                    />
+                  </div>
+
+                  <div className="px-4">
+                    <TextAreaField
+                      id="reference-point"
+                      label="Ponto de referência"
+                      value={formData.referencePoint}
+                      onChange={(value) => updateField("referencePoint", value)}
+                      placeholder="Ex.: perto da praça, em frente à padaria..."
+                      maxLength={200}
+                      rows={3}
+                      optional
+                    />
+                  </div>
+                </>
               )}
 
               {currentStep === 3 && (
