@@ -7,6 +7,7 @@ import SelectField from "../components/register/SelectField";
 import TextAreaField from "../components/register/TextAreaField";
 import Stepper from "../components/register/Stepper";
 import StepActions from "../components/register/StepActions";
+import SummaryItem from "../components/register/SummaryItem";
 
 const initialPetReport: PetReportFormValues = {
   reportType: "lost",
@@ -20,6 +21,7 @@ const initialPetReport: PetReportFormValues = {
   city: "",
   eventDate: "",
   referencePoint: "",
+  contactName: "",
   contact: "",
   photos: [],
 };
@@ -77,6 +79,32 @@ export default function RegisterPetPage() {
     { value: "other", label: "Outro" },
   ] as const;
 
+  const speciesLabel = speciesOptions.find(
+    (option) => option.value === formData.species,
+  )?.label;
+
+  const sizeLabel = sizeOptions.find(
+    (option) => option.value === formData.size,
+  )?.label;
+
+  const sexLabel =
+    formData.sex === "unknown"
+      ? undefined
+      : sexOptions.find((option) => option.value === formData.sex)?.label;
+
+  const petSummary = [formData.name, speciesLabel, formData.breed]
+    .filter(Boolean)
+    .join(" · ");
+
+  const traitsSummary = [
+    formData.color,
+    sizeLabel && `Porte ${sizeLabel.toLowerCase()}`,
+    sexLabel,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const formattedEventDate = formData.eventDate.split("-").reverse().join("/");
   return (
     <>
       {/*Faixa superior*/}
@@ -253,9 +281,65 @@ export default function RegisterPetPage() {
               )}
 
               {currentStep === 3 && (
-                <h2 className="mx-4 text-lg font-bold text-[#1f2937]">
-                  Contato
-                </h2>
+                <>
+                  <h2 className="mx-4 text-lg font-bold text-[#1f2937]">
+                    Contato
+                  </h2>
+
+                  <div className="grid grid-cols-1 gap-4 px-4 sm:grid-cols-2">
+                    <TextField
+                      id="contact-name"
+                      label="Seu nome"
+                      value={formData.contactName}
+                      onChange={(value) => updateField("contactName", value)}
+                      placeholder="Ex.: Maria Silva"
+                      required
+                    />
+
+                    <TextField
+                      id="contact"
+                      label="WhatsApp ou telefone"
+                      type="tel"
+                      value={formData.contact}
+                      onChange={(value) => updateField("contact", value)}
+                      placeholder="(92) 99999-9999"
+                      required
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-4 px-4">
+                    <h3 className="text-[17px] font-semibold text-[#1f2937]">
+                      Confira antes de publicar
+                    </h3>
+
+                    <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <SummaryItem label="Pet" value={petSummary} />
+
+                      <SummaryItem
+                        label="Características"
+                        value={traitsSummary}
+                      />
+
+                      <SummaryItem
+                        label={
+                          formData.reportType === "lost"
+                            ? "Visto por último em "
+                            : "Encontrado em"
+                        }
+                        value={formData.city}
+                      />
+
+                      <SummaryItem
+                        label={
+                          formData.reportType === "lost"
+                            ? "Data do desaparecimento"
+                            : "Data em que foi encontrado"
+                        }
+                        value={formattedEventDate}
+                      />
+                    </dl>
+                  </div>
+                </>
               )}
 
               <div className="px-4">
