@@ -5,6 +5,7 @@ type TextFieldProps = {
   onChange: (value: string) => void;
   placeholder?: string;
   required?: boolean;
+  optional?: boolean;
   type?: "text" | "date" | "tel" | "email";
 };
 
@@ -15,12 +16,14 @@ export default function TextField({
   onChange,
   placeholder,
   required = false,
+  optional = false,
   type = "text",
 }: TextFieldProps) {
   return (
     <div>
       <label htmlFor={id} className="text-sm">
         {label}
+        {optional && <span className="text-gray-400"> (opcional)</span>}
       </label>
 
       <input

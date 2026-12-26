@@ -62,6 +62,8 @@ export default function RegisterPetPage() {
     setCurrentStep((step) => (step - 1) as Step);
   }
 
+  const isLost = formData.reportType === "lost";
+
   const sizeOptions = [
     { value: "small", label: "Pequeno" },
     { value: "medium", label: "Médio" },
@@ -155,7 +157,7 @@ export default function RegisterPetPage() {
                           onChange={() => updateField("reportType", "found")}
                         />
                         <span className="flex justify-center rounded-md px-3 py-2 text-sm text-gray-600 peer-checked:bg-white peer-checked:text-orange-700 peer-checked:shadow-sm">
-                          Encontrei meu pet
+                          Encontrei um pet
                         </span>
                       </label>
                     </div>
@@ -172,7 +174,8 @@ export default function RegisterPetPage() {
                       value={formData.name}
                       onChange={(value) => updateField("name", value)}
                       placeholder="Ex.: Thor"
-                      required
+                      required={isLost}
+                      optional={!isLost}
                     />
 
                     <SelectField
@@ -190,7 +193,8 @@ export default function RegisterPetPage() {
                       value={formData.breed}
                       onChange={(value) => updateField("breed", value)}
                       placeholder="Ex.: Golden Retriever"
-                      required
+                      required={isLost}
+                      optional={!isLost}
                     />
 
                     <TextField
@@ -255,7 +259,7 @@ export default function RegisterPetPage() {
                     <TextField
                       id="event-date"
                       label={
-                        formData.reportType === "lost"
+                        isLost
                           ? "Data do desaparecimento"
                           : "Data em que foi encontrado"
                       }
@@ -323,16 +327,16 @@ export default function RegisterPetPage() {
 
                       <SummaryItem
                         label={
-                          formData.reportType === "lost"
-                            ? "Visto por último em "
-                            : "Encontrado em"
+                          isLost
+                            ? "Data do desaparecimento"
+                            : "Data em que foi encontrado"
                         }
                         value={formData.city}
                       />
 
                       <SummaryItem
                         label={
-                          formData.reportType === "lost"
+                          isLost
                             ? "Data do desaparecimento"
                             : "Data em que foi encontrado"
                         }
