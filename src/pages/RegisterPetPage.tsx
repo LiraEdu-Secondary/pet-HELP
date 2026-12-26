@@ -8,6 +8,7 @@ import TextAreaField from "../components/register/TextAreaField";
 import Stepper from "../components/register/Stepper";
 import StepActions from "../components/register/StepActions";
 import SummaryItem from "../components/register/SummaryItem";
+import TipsCard from "../components/register/TipsCard";
 
 const initialPetReport: PetReportFormValues = {
   reportType: "lost",
@@ -353,11 +354,7 @@ export default function RegisterPetPage() {
           </Card>
 
           <aside>
-            <Card className="gap-4 rounded-2xl bg-[#FFF7F0]">
-              <h2 className="font-semibold text-[#1f2937]">
-                Dicas para um bom anúncio
-              </h2>
-            </Card>
+            <TipsCard />
           </aside>
         </div>
       </section>
