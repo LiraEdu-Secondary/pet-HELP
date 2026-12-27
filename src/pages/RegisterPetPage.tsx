@@ -69,6 +69,7 @@ export default function RegisterPetPage() {
     { value: "small", label: "Pequeno" },
     { value: "medium", label: "Médio" },
     { value: "large", label: "Grande" },
+    { value: "unknown", label: "Não sei" },
   ] as const;
 
   const sexOptions = [
@@ -87,9 +88,10 @@ export default function RegisterPetPage() {
     (option) => option.value === formData.species,
   )?.label;
 
-  const sizeLabel = sizeOptions.find(
-    (option) => option.value === formData.size,
-  )?.label;
+  const sizeLabel =
+    formData.size === "unknown"
+      ? undefined
+      : sizeOptions.find((option) => option.value === formData.size)?.label;
 
   const sexLabel =
     formData.sex === "unknown"
@@ -215,6 +217,7 @@ export default function RegisterPetPage() {
                         options={sizeOptions}
                         value={formData.size}
                         onChange={(value) => updateField("size", value)}
+                        required
                       />
 
                       <ChipGroup
@@ -223,7 +226,8 @@ export default function RegisterPetPage() {
                         options={sexOptions}
                         value={formData.sex}
                         onChange={(value) => updateField("sex", value)}
-                      />
+                        required
+                        />
                     </div>
                   </div>
 

@@ -8,7 +8,7 @@ export type PetReportFormValues = {
   species: "" | "dog" | "cat" | "other";
   breed: string;
   color: string;
-  size: "" | "small" | "medium" | "large";
+  size: "" | "small" | "medium" | "large" | "unknown";
   sex: "" | "male" | "female" | "unknown";
   description: string;
   neighborhood: "" | Neighborhood;
