@@ -1,3 +1,5 @@
+import type { Neighborhood } from "../data/neighborhoods";
+
 export type ReportType = "lost" | "found";
 
 export type PetReportFormValues = {
@@ -9,7 +11,7 @@ export type PetReportFormValues = {
   size: "" | "small" | "medium" | "large";
   sex: "" | "male" | "female" | "unknown";
   description: string;
-  city: string;
+  neighborhood: "" | Neighborhood;
   eventDate: string;
   referencePoint: string;
   contactName: string;

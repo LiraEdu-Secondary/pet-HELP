@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from "react";
 import type { PetReportFormValues } from "../types/petReports";
+import { neighborhoodsOptions } from "../data/neighborhoods";
 import { Card } from "../components/ui/card";
 import TextField from "../components/register/TextField";
 import ChipGroup from "../components/register/ChipGroup";
@@ -19,7 +20,7 @@ const initialPetReport: PetReportFormValues = {
   size: "",
   sex: "",
   description: "",
-  city: "",
+  neighborhood: "",
   eventDate: "",
   referencePoint: "",
   contactName: "",
@@ -247,12 +248,13 @@ export default function RegisterPetPage() {
                   </h2>
 
                   <div className="grid grid-cols-1 gap-4 px-4 sm:grid-cols-2">
-                    <TextField
-                      id="city"
-                      label="Bairro e cidade"
-                      value={formData.city}
-                      onChange={(value) => updateField("city", value)}
-                      placeholder="Ex.: Adrianópolis, Manaus"
+                    <SelectField
+                      id="neighborhood"
+                      label="Bairro (Manaus)"
+                      value={formData.neighborhood}
+                      options={neighborhoodsOptions}
+                      onChange={(value) => updateField("neighborhood", value)}
+                      placeholder="Selecione o bairro"
                       required
                     />
 
@@ -326,12 +328,8 @@ export default function RegisterPetPage() {
                       />
 
                       <SummaryItem
-                        label={
-                          isLost
-                            ? "Data do desaparecimento"
-                            : "Data em que foi encontrado"
-                        }
-                        value={formData.city}
+                        label="Localização"
+                        value={`${formData.neighborhood}, Manaus`}
                       />
 
                       <SummaryItem
