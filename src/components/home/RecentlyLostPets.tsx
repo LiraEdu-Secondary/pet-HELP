@@ -1,6 +1,12 @@
 import { Link } from "react-router-dom";
 import PetCard from "./PetCard";
 import { ArrowRight } from "lucide-react";
+import { petReports } from "../../data/petReports";
+
+const recentlyLostPets = petReports
+  .filter((report) => report.reportType === "lost")
+  .sort((a, b) => b.eventDate.localeCompare(a.eventDate))
+  .slice(0, 4);
 
 export default function RecentlyLostPets() {
   return (
@@ -28,10 +34,9 @@ export default function RecentlyLostPets() {
         </div>
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <PetCard />
-          <PetCard />
-          <PetCard />
-          <PetCard />
+          {recentlyLostPets.map((report) => (
+            <PetCard key={report.id} report={report} />
+          ))}
         </div>
       </div>
     </section>
