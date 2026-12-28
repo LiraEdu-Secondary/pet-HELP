@@ -1,7 +1,11 @@
+import PetList from "../components/pets/PetList";
+
 export default function PetsFound() {
   return (
-    <div>
-      pagina de pets encontrados
-    </div>
-  )
+    <PetList
+      reportType="found"
+      title="Pets encontrados"
+      subtitle="Veja se o seu pet está entre eles."
+    />
+  );
 }

@@ -1,7 +1,11 @@
+import PetList from "../components/pets/PetList";
+
 export default function PetsLost() {
   return (
-    <div>
-      Rota de pets perdidos
-    </div>
-  )
+    <PetList
+      reportType="lost"
+      title="Pets perdidos"
+      subtitle="Veja se você reconhece algum deles."
+    />
+  );
 }
